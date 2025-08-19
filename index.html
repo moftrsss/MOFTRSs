@@ -1,0 +1,678 @@
+أدوات الهندسة العكسية التي تساعدك في تعديل لغة دارت وفلاتر
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>أدوات الهندسة العكسية لدارت وفلاتر</title>
+  <meta name="color-scheme" content="dark" />
+  <style>
+    :root{
+      /* لوحة ألوان مستوحاة من GitHub Dark */
+      --bg: #0d1117;
+      --bg-elev: #161b22;
+      --bg-soft: #0b141f;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --link: #58a6ff;
+      --code-bg: #0d1117;
+      --code-border: #30363d;
+      --accent: #2f81f7;
+      --success: #3fb950;
+      --warning: #d29922;
+      --danger: #f85149;
+      --note-bg: #0f1b2d;
+      --tip-bg: #0f2318;
+      --warn-bg: #221a0f;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      padding:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic","Tahoma", Arial, "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+      line-height:1.7;
+    }
+
+    a{color:var(--link); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .page{
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* شريط علوي بسيط */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      background: rgba(13,17,23,.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;font-weight:700
+    }
+    .brand .dot{
+      width:10px;height:10px;border-radius:999px;background:var(--success);box-shadow:0 0 12px rgba(63,185,80,.7)
+    }
+    .brand span{letter-spacing:.3px}
+
+    /* بطاقات */
+    .container{
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 18px 0;
+      box-shadow: var(--shadow);
+    }
+
+    h1,h2,h3,h4{
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+    h1{font-size: 28px;}
+    h2{font-size: 22px; margin-top:6px;}
+    h3{font-size: 18px;}
+    h4{font-size: 16px;}
+    .eyebrow{
+      display:inline-block;
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid var(--border);
+      background:var(--bg);
+      padding:4px 10px;
+      border-radius:999px;
+      margin-bottom:8px;
+    }
+    .author{color:var(--muted); margin-bottom:14px; font-weight:600}
+
+    /* قوائم */
+    ul{padding-right: 18px; margin: 8px 0}
+    li{margin: 6px 0}
+
+    /* كود */
+    .code-block{
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 10px;
+      padding: 14px 42px 14px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+      margin:10px 0;
+    }
+    .code-block.inline{display:inline-block; padding:4px 8px}
+    .copy-btn{
+      position:absolute;
+      right:8px;
+      top:8px;
+      border:1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding:6px 10px;
+      font-size:12px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .copy-btn:hover{
+      transform: translateY(-1px);
+      background: #0b1220;
+      border-color:#3b4450;
+    }
+    .copy-btn:active{transform: scale(.98)}
+
+    /* جداول */
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size:14px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:10px;
+    }
+    th, td{
+      border-bottom:1px solid var(--border);
+      padding:10px 12px;
+      vertical-align: top;
+    }
+    th{
+      background: #111823;
+      font-weight:700;
+      text-align:right;
+    }
+    tr:hover td{background:#0e1622}
+
+    /* صناديق ملاحظة/تحذير/نصيحة */
+    .note,.warning,.tip{
+      border:1px solid var(--border);
+      border-right: 4px solid;
+      padding:14px 16px;
+      border-radius:10px;
+      margin:14px 0;
+    }
+    .note{ background: var(--note-bg); border-right-color: var(--accent)}
+    .warning{ background: var(--warn-bg); border-right-color: var(--danger)}
+    .tip{ background: var(--tip-bg); border-right-color: var(--success)}
+    .note strong,.warning strong,.tip strong{display:block;margin-bottom:6px}
+
+    /* شارات داخل القوائم */
+    .pill{
+      display:inline-block;
+      padding:2px 8px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size:12px;
+      margin-right:6px;
+    }
+
+    /* تذييل */
+    .footer{
+      color:var(--muted);
+      text-align:center;
+      padding:24px 0 40px;
+      font-size:13px;
+    }
+
+    /* استجابة */
+    @media (max-width: 600px){
+      .page{padding:14px}
+      h1{font-size:24px}
+      h2{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>إعداد: مفترس 👨🏻‍🔧</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <span class="eyebrow">Blutter 📚</span>
+      <h1></h1>
+      <div class="author"></div>
+
+      <h2>📌 أولاً: شرح مختصر على أداة بلتر</h2>
+      <p>هي أداة مفتوحة المصدر مخصصة للهندسة العكسية لتطبيقات فلاتر على نظام الأندرويد، تعمل في بيئة ترمكس دون الحاجة إلى كمبيوتر أو صلاحيات روت.</p>
+      <p>وظيفتها الأساسية تحليل مكتبات فلاتر التنفيذية:</p>
+
+      <div class="code-block">libapp.so
+libflutter.so</div>
+
+      <p>هذه الملفات تحتوي على الكود المترجم من لغة دارت ومحرك فلاتر، ومن خلال الأداة يمكن استخراج وتحليل الكائنات (Objects)، التعليمات البرمجية للبرنامج مستهدف (ويمكنك)، إنشاء سكربتات تحليل ديناميكي باستخدام فريدا.</p>
+
+      <h3>🎯 مميزات الأداة</h3>
+      <ul>
+        <li>تحليل تلقائي لإصدار دارت من خلال ملف ليب <span class="pill">libflutter.so</span>.</li>
+        <li>دعم ملفات تطبيق واستخراج مكتباتها مباشرة.</li>
+        <li>إخراج منظم:
+          <ul>
+            <li>مجلد <span class="pill">asm/</span> → تعليمات Assembly مع الرموز.</li>
+            <li>ملف <span class="pill">blutter_frida.js</span> → سكربت Frida للتحليل الحي.</li>
+            <li>ملف <span class="pill">objs.txt</span> → قائمة الكائنات المستخرجة.</li>
+          </ul>
+        </li>
+        <li>تحديث تلقائي عند تشغيل السكربت.</li>
+        <li>دعم إنشاء سكربتات IDA Pro لتسمية الدوال.</li>
+      </ul>
+
+      <h3>⚙️ المتطلبات</h3>
+      <ul>
+        <li>نظام أندرويد 10 أو أحدث.</li>
+        <li>معالج (arm64-v8a).</li>
+        <li>مساحة تخزين كافية.</li>
+        <li>اتصال بالإنترنت لتنزيل الملفات.</li>
+        <li>تثبيت Termux من الرابط:</li>
+      </ul>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+https://f-droid.org/packages/com.termux
+      </div>
+
+      <h3>📥 خطوات التثبيت</h3>
+      <p>1️⃣ تثبيت الحزم الأساسية</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+pkg update && pkg upgrade && pkg install -y git python
+      </div>
+
+      <p>2️⃣ تثبيت المستودع أداة بلتر</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+cd $HOME
+git clone https://github.com/dedshit/blutter-termux.git
+pip install requests pyelftools && pkg install -y cmake ninja build-essential pkg-config libicu capstone fmt
+cd blutter-termux
+      </div>
+
+      <p>3️⃣ طريقة الاستخدام</p>
+      <p>👨🏻‍💻 لتحليل مكتبات .so مباشرة:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+python3 blutter.py /storage/emulated/0/MT2/apks/arm64-v8a /storage/emulated/0/MT2/apks/blutter-output/
+      </div>
+
+      <h3>🛠 إصلاح المشاكل الشائعة</h3>
+      <p>خطأ "no member named 'format'":</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+find -type f -exec sed -i 's/std::format/fmt::format/g' {} +
+      </div>
+
+      <p>مشاكل في التخزين المؤقت:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+rm -rf /data/data/com.termux/files/usr/var/cache/apt/archives
+      </div>
+
+      <p>تحديث يدوي للأداة:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+git reset --hard && git pull
+      </div>
+
+      <h3>📂 بنية الإخراج</h3>
+      <ul>
+        <li><span class="pill">asm/</span> → ملفات Assembly مع الرموز.</li>
+        <li><span class="pill">blutter_frida.js</span> → سكربت Frida.</li>
+        <li><span class="pill">objs.txt</span> → قائمة الكائنات.</li>
+        <li><span class="pill">pp.txt</span> → كائنات Object Pool.</li>
+        <li><span class="pill">bin/</span> → ملفات تنفيذية مخصصة لـ Dart.</li>
+        <li><span class="pill">dartsdk/</span> → مصدر Dart (يمكن حذفه بعد التحليل).</li>
+      </ul>
+
+      <div class="note">
+        <strong>💡 ملاحظات</strong>
+        الأداة لا تحتاج روت.<br/>
+        تدعم فقط معمارية arm64-v8a.
+      </div>
+    </div>
+
+    <div class="container">
+      <span class="eyebrow">Radare2</span>
+      <h2>📌 ثانياً: شرح مختصر على أداة Radare2</h2>
+      <p>هي أداة مفتوحة المصدر للهندسة العكسية لتحليل الملفات التنفيذية (✅).</p>
+      <p>تم تطويرها لتدعم مجموعة كبيرة من صيغ الملفات مثل:</p>
+      <ul>
+        <li>ELF (لينكس وأندرويد)</li>
+        <li>PE (ويندوز)</li>
+        <li>Mach-O (ماك و iOS)</li>
+        <li>ملفات .so و .apk</li>
+      </ul>
+
+      <p>تُستخدم في:</p>
+      <ul>
+        <li>فك التجميع لمعرفة الكود البرمجي على مستوى الآلة.</li>
+        <li>تحليل البنية الداخلية للملفات (الوظائف, استرنق, الرموز).</li>
+        <li>تعديل الكود لتغيير سلوك البرنامج.</li>
+        <li>تصحيح الأخطاء أثناء تشغيل البرنامج.</li>
+        <li>البحث عن الثغرات الأمنية أو إزالة القيود البرمجية.</li>
+      </ul>
+
+      <h3>✨ مميزات ردار R2</h3>
+      <ul>
+        <li>مجانية ومفتوحة المصدر بالكامل.</li>
+        <li>تدعم عشرات الصيغ المختلفة للملفات.</li>
+        <li>تعمل على جميع الأنظمة.</li>
+        <li>يمكن استخدامها كسطر أوامر أو عبر واجهة رسومية.</li>
+        <li>قابلة للتوسعة عبر الإضافات (Plugins).</li>
+        <li>توفر أوامر تحليل تلقائي قوية.</li>
+        <li>تدعم تعديل الأكواد مباشرة بدون الحاجة لإعادة البناء.</li>
+      </ul>
+
+      <h3>📥 ثانياً: تثبيت ردار على ترمكس</h3>
+      <p>تثبيت الأداة:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+pkg update && pkg upgrade -y && pkg install -y git make clang pkg-config binutils && git clone https://github.com/radareorg/radare2.git && cd radare2 && ./sys/termux.sh
+      </div>
+
+      <p>التحقق من الإصدار:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+r2 -v
+      </div>
+
+      <p>سيظهر لك رقم إصدار الٱذاة،</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+radare2 5.9.0 0 @ linux-arm-64
+      </div>
+
+      <h3>🚀 ثالثاً: تشغيل Radare2</h3>
+      <p>لفتح ملف للقراءة فقط:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+r2 libapp.so
+      </div>
+
+      <p>لفتح ملف مع إمكانية التعديل (Patch):</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+r2 -w libapp.so
+      </div>
+
+      <p>لفتح ملف APK مباشرة (سيحلل داخله):</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+r2 -w app.apk
+      </div>
+
+      <p>فتح مع وضع Debug:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+r2 -d file.so
+      </div>
+
+      <h3>⚙️ رابعاً: الأوامر ردار</h3>
+      <p>بعد دخولك لـ Radare2، هذه أهم الأوامر:</p>
+
+      <h4>1️⃣ الأوامر الأساسية (التحليل والتنقل)</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>a</td><td>تحليل بسيط للملف (Basic Analysis)</td></tr>
+        <tr><td>aa</td><td>تحليل جميع الوظائف والرموز (Analyze All)</td></tr>
+        <tr><td>aaa</td><td>تحليل متقدم يشمل استدعاءات الوظائف والمراجع (Advanced Analysis)</td></tr>
+        <tr><td>aaaa</td><td>تحليل شامل للغاية لجميع المستويات (Deep Analysis)</td></tr>
+        <tr><td>aab</td><td>تحليل Basic Blocks (الكتل الأساسية)</td></tr>
+        <tr><td>aac</td><td>تحليل استدعاءات الوظائف (Analyze Function Calls)</td></tr>
+        <tr><td>aae [expr]</td><td>تحليل باستخدام تعبير مخصص (Custom Analysis Expression)</td></tr>
+        <tr><td>aaf</td><td>تحليل كل الوظائف (Analyze All Functions)</td></tr>
+        <tr><td>aaA</td><td>تحليل متقدم للقيم (Advanced Value Analysis)</td></tr>
+        <tr><td>aap</td><td>تحليل المؤشرات (Analyze Pointers)</td></tr>
+        <tr><td>aar</td><td>تحليل المراجع (Analyze References)</td></tr>
+        <tr><td>aas</td><td>تحليل الرموز (Analyze Symbols)</td></tr>
+        <tr><td>aav</td><td>تحليل القيم (Analyze Values)</td></tr>
+        <tr><td>afl</td><td>عرض قائمة الوظائف (List Functions)</td></tr>
+        <tr><td>aflj</td><td>عرض الوظائف بصيغة JSON</td></tr>
+        <tr><td>afn [name]</td><td>إعادة تسمية الوظيفة الحالية</td></tr>
+        <tr><td>afr</td><td>إعادة تحليل الوظيفة</td></tr>
+        <tr><td>af+</td><td>إضافة وظيفة جديدة</td></tr>
+        <tr><td>af-</td><td>حذف الوظيفة الحالية</td></tr>
+        <tr><td>pdf</td><td>تفريغ الوظيفة الحالية (Disassemble Function)</td></tr>
+        <tr><td>pdf @ sym.main</td><td>تفريغ وظيفة محددة مثل main</td></tr>
+        <tr><td>pd [n]</td><td>تفريغ n تعليمات (Disassemble N Instructions)</td></tr>
+        <tr><td>pd1</td><td>تفريغ تعليمة واحدة</td></tr>
+        <tr><td>pd2</td><td>تفريغ تعلمتين</td></tr>
+        <tr><td>pd--[n]</td><td>تفريغ n تعليمات قبل الموقع الحالي</td></tr>
+        <tr><td>pd--150</td><td>تفريغ 150 تعليمة قبل الموقع الحالي</td></tr>
+        <tr><td>pD [n]</td><td>تفريغ تعليمة مفصلة</td></tr>
+        <tr><td>px</td><td>عرض الذاكرة بتنسيق Hexdump</td></tr>
+        <tr><td>px [n]</td><td>عرض n بايت (مثال: px 50)</td></tr>
+        <tr><td>pxw</td><td>عرض الذاكرة كـ Words (32-bit)</td></tr>
+        <tr><td>pxd</td><td>عرض الذاكرة كـ Double Words (64-bit)</td></tr>
+        <tr><td>s [addr]</td><td>الانتقال إلى عنوان محدد</td></tr>
+        <tr><td>s+ [n] / s- [n]</td><td>التقدم/التراجع بمقدار n بايت</td></tr>
+        <tr><td>sr [reg=val]</td><td>تغيير قيمة السجل</td></tr>
+        <tr><td>iz</td><td>عرض السلاسل النصية في الأقسام</td></tr>
+        <tr><td>izz</td><td>البحث عن كل السلاسل النصية</td></tr>
+        <tr><td>iS</td><td>عرض معلومات الأقسام</td></tr>
+        <tr><td>ie</td><td>عرض نقطة الدخول (Entry Point)</td></tr>
+        <tr><td>ii</td><td>عرض الواردات (Imports)</td></tr>
+        <tr><td>iE</td><td>عرض الصادرات (Exports)</td></tr>
+        <tr><td>fs</td><td>عرض/تحديد مساحات العلامات (Flag Spaces)</td></tr>
+        <tr><td>fs [name]</td><td>اختيار مساحة علامات معينة</td></tr>
+        <tr><td>f</td><td>عرض/تعيين العلامات (Flags)</td></tr>
+        <tr><td>f [name] [addr]</td><td>إنشاء علامة جديدة</td></tr>
+        <tr><td>fl</td><td>عرض العلامات بطول معين</td></tr>
+      </table>
+
+      <h4>2️⃣ أوامر البحث</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>/ [pattern]</td><td>البحث عن نمط في الذاكرة</td></tr>
+        <tr><td>/x 41 42 43</td><td>البحث عن بايتات Hex</td></tr>
+        <tr><td>/i hello</td><td>البحث عن سلسلة نصية (Case-Insensitive)</td></tr>
+        <tr><td>/w world</td><td>البحث عن كلمة</td></tr>
+        <tr><td>/v 0x1234</td><td>البحث عن قيمة</td></tr>
+        <tr><td>/a jmp eax</td><td>البحث عن تعليمات تجميع</td></tr>
+        <tr><td>/b</td><td>عرض نقاط التوقف</td></tr>
+        <tr><td>/m</td><td>البحث عن Magic Bytes (File Signatures)</td></tr>
+      </table>
+
+      <h4>3️⃣ أوامر التعديل والكتابة (Patching)</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>wx 90</td><td>كتابة بايت Hex واحد (NOP)</td></tr>
+        <tr><td>wx [bytes] @ [addr]</td><td>كتابة بايتات Hex في عنوان محدد</td></tr>
+        <tr><td>wa nop</td><td>كتابة تعليمة تجميع (مثال: NOP)</td></tr>
+        <tr><td>wa jmp 0x8048000</td><td>كتابة تعليمة Jump إلى عنوان</td></tr>
+        <tr><td>wop1 90</td><td>كتابة Opcode واحد</td></tr>
+        <tr><td>"wz ""hello"""</td><td>كتابة سلسلة نصية منتهية بـ NULL</td></tr>
+        <tr><td>wr 10</td><td>كتابة بايت عشوائي</td></tr>
+        <tr><td>oo+</td><td>فتح الملف للقراءة والكتابة</td></tr>
+      </table>
+
+      <h4>4️⃣ أوامر التصحيح (Debugging)</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>db [addr]</td><td>تعيين نقطة توقف</td></tr>
+        <tr><td>db -[addr]</td><td>حذف نقطة توقف</td></tr>
+        <tr><td>dc</td><td>متابعة التنفيذ</td></tr>
+        <tr><td>dcu [addr]</td><td>متابعة التنفيذ حتى العنوان</td></tr>
+        <tr><td>ds</td><td>تنفيذ تعليمة واحدة</td></tr>
+        <tr><td>dso</td><td>تنفيذ حتى الخروج من الوظيفة</td></tr>
+        <tr><td>dsi</td><td>تنفيذ مع الدخول للاستدعاءات</td></tr>
+        <tr><td>dss</td><td>تخطي الاستدعاءات</td></tr>
+        <tr><td>dr</td><td>عرض/تعديل السجلات</td></tr>
+        <tr><td>dr [reg]=[val]</td><td>تغيير قيمة سجل</td></tr>
+        <tr><td>dm</td><td>عرض خريطة الذاكرة</td></tr>
+        <tr><td>dmm</td><td>عرض خريطة الذاكرة المفصلة</td></tr>
+        <tr><td>dp</td><td>عرض معلومات العملية</td></tr>
+        <tr><td>dd</td><td>التحكم في المرفقات</td></tr>
+      </table>
+
+      <h4>5️⃣ أوامر التحليل الثنائي (Binary Analysis)</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>agf</td><td>عرض الرسم البياني للوظيفة</td></tr>
+        <tr><td>agfd</td><td>عرض الرسم البياني مع البيانات</td></tr>
+        <tr><td>axt [addr]</td><td>عرض المراجع إلى عنوان محدد</td></tr>
+        <tr><td>axf [addr]</td><td>عرض المراجع من عنوان محدد</td></tr>
+        <tr><td>axq</td><td>عرض الاستعلامات المرجعية (XRefs Queries)</td></tr>
+        <tr><td>afvn [old] [new]</td><td>إعادة تسمية متغير محلي</td></tr>
+        <tr><td>afv</td><td>عرض المتغيرات المحلية</td></tr>
+        <tr><td>aht [addr]</td><td>تحليل مسار التنفيذ</td></tr>
+      </table>
+
+      <h4>6️⃣ أوامر الشبكات والملفات</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>=!netstat</td><td>عرض اتصالات الشبكة</td></tr>
+        <tr><td>=!netsl</td><td>عرض قائمة Sockets</td></tr>
+        <tr><td>=!netbg</td><td>بدء خادم TCP لـ Radare2</td></tr>
+        <tr><td>=!wget [url]</td><td>تحميل ملف من الإنترنت</td></tr>
+        <tr><td>=!curl [url]</td><td>إرسال طلب HTTP</td></tr>
+      </table>
+
+      <h4>7️⃣ إدارة المشاريع</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>Ps [name]</td><td>حفظ المشروع</td></tr>
+        <tr><td>Po [name]</td><td>فتح مشروع محفوظ</td></tr>
+        <tr><td>P=</td><td>عرض قائمة المشاريع</td></tr>
+        <tr><td>Pc</td><td>مسح المشروع الحالي</td></tr>
+      </table>
+
+      <h4>8️⃣ أوامر متقدمة</h4>
+      <table>
+        <tr><th>الأمر</th><th>الوصف</th></tr>
+        <tr><td>V</td><td>الدخول إلى الوضع المرئي (Visual Mode)</td></tr>
+        <tr><td>VV</td><td>الوضع الرسومي (Graph Mode)</td></tr>
+        <tr><td>! [cmd]</td><td>تنفيذ أمر Shell</td></tr>
+        <tr><td>[cmd]</td><td>تنفيذ أمر Radare2 مباشرة</td></tr>
+        <tr><td>.(script)</td><td>تنفيذ سكربت Radare2</td></tr>
+        <tr><td>.(script)!</td><td>تنفيذ سكربت مع إرسال الناتج إلى Shell</td></tr>
+        <tr><td>z/</td><td>البحث عن Zignatures</td></tr>
+        <tr><td>zo [file]</td><td>فتح ملف جديد</td></tr>
+        <tr><td>zos</td><td>حفظ الملف</td></tr>
+      </table>
+
+      <h3>🧪 سادساً: مثال عملي</h3>
+      <p>تعديل ملف <span class="pill">libapp.so</span> لإلغاء تحقق التراخيص</p>
+      <p>فتح الملف بوضع الكتابة:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+r2 -w libapp.so
+      </div>
+
+      <p>تحليل الملف:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+aa
+      </div>
+
+      <p>البحث عن دالة التحقق:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+afl | grep license
+      </div>
+
+      <p>الانتقال إلى عنوانها:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+s 0x123456
+      </div>
+
+      <p>استبدال الكود بـ NOP:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+wa nop
+      </div>
+
+      <p>حفظ والخروج:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+wq
+      </div>
+      
+  <h3>📚 كود يساعدك في التصحيح باستخدام الذكاء الاصطناعي 👨🏻‍🔧</h3>
+  <div class="code-block" id="code2">
+I will send the code, If you understand, just reply 'yes' without any explanation.
+
+1. Find all instructions containing immediate value 0x30
+2. For each match output:
+   - Address on first line
+   - "wa" instruction on next line (must be on new line)
+   - Blank line between entries
+3. Modifications:
+   - Change 0x30 to 0x20
+   - Keep original register
+   - Format as "wa add [reg], x22, 0x20"
+4. No other text or explanations
+5. Please scan multiple times to ensure all 0x30s are captured and modified—not a single one can be missed.
+            <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+  </div>
+      <h2>📌 ثالثاً: شرح مختصر على أداة PPTOOL</h2>
+  <p>
+    هي أداة بسيطة جدًا: عند وضع أوفست لسلسلة نصية (String) لأي اسم تبحث عنه،
+    تقوم الأداة بالبحث داخل المكتبة التي تعمل عليها وتُحضر لك الأوفست التنفيذي،
+    مما يساعدك على التعديل عليه بدون مشاكل.
+  </p>
+
+  <h3>📥 متطلبات تثبيت pptool على ترمكس</h3>
+  <ul>
+    <li>ملف الأداة (pptool)</li>
+    <li>تطبيق Termux</li>
+  </ul>
+  <p>نفّذ الأمر التالي لتثبيت الحزمة:</p>
+  <div class="code-block" id="code1">
+dpkg -i مسار ملف أداة
+        <button class="copy-btn" onclick="copyCode(this)">📋 نسخ</button>
+    </div>
+      <h3>📂 سابعاً: نصائح وملاحظات</h3>
+      <ul>
+        <li><span class="pill">aa</span> جيد، لكن <span class="pill">aaa</span> يعطي تحليل أعمق (يأخذ وقت أطول).</li>
+        <li>إذا لم تعرف العنوان، ابحث عن النصوص باستخدام <span class="pill">iz</span>.</li>
+        <li>يمكنك دمج Radare2 مع أدوات مثل Frida أو IDA Pro لتوسيع التحليل.</li>
+        <li>عند تعديل ملفات APK، لا تنس إعادة التوقيع باستخدام mt manager.</li>
+        <li>على ترمكس، لا تحتاج إلى روت لتحليل معظم ملفات <span class="pill">.so</span>.</li>
+      </ul>
+
+      <div class="tip">
+        <strong>🎯 نصائح احترافية</strong>
+        <ul>
+          <li>أضف ? بعد أي أمر لمعرفة التفاصيل (<span class="pill">pd?</span>, <span class="pill">wx?</span>)</li>
+          <li>استخدم Tab للإكمال التلقائي للأوامر</li>
+          <li>الخروج: <span class="pill">q</span></li>
+          <li>تعيين متغيرات: <span class="pill">$var</span>، مثال: <span class="pill">$base=0x8048000</span> ثم <span class="pill">px @ $base</span></li>
+          <li>قبل التعديل استخدم <span class="pill">oo+</span> لفتح الملف بوضع القراءة/الكتابة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">تم عداد هدا العمل بواسطة مفترس  ✨</div>
+  </main>
+
+<script>
+  function copyCode(button){
+    const parent = button.parentElement;
+    // اجمع النصوص بدون زر ال📋 نسخ
+    const toCopy = Array.from(parent.childNodes)
+      .filter(n => n.nodeType === Node.TEXT_NODE || (n.nodeType===1 && !n.classList?.contains('copy-btn')))
+      .map(n => n.textContent).join('').trim();
+
+    navigator.clipboard.writeText(toCopy).then(()=>{
+      const original = button.textContent;
+      button.textContent = 'تم ال📋 نسخ ✓';
+      button.style.background = '#28a745';
+      button.style.borderColor = '#28a745';
+      setTimeout(()=>{
+        button.textContent = original;
+        button.style.background = '#007bff';
+        button.style.borderColor = '#007bff';
+      }, 1600);
+    }).catch(err=>{
+      console.error('Failed to copy: ', err);
+      button.textContent = 'فشل ال📋 نسخ ✗';
+      button.style.background = '#dc3545';
+      button.style.borderColor = '#dc3545';
+      setTimeout(()=>{
+        button.textContent = '📋 نسخ';
+        button.style.background = '#007bff';
+        button.style.borderColor = '#007bff';
+      }, 1600);
+    });
+  }
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
